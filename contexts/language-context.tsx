@@ -9,26 +9,26 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { LanguageMode } from "@/types/news";
+import type { DisplayLanguage } from "@/types/news";
 
 interface LanguageContextValue {
-  language: LanguageMode;
-  setLanguage: (language: LanguageMode) => void;
+  language: DisplayLanguage;
+  setLanguage: (language: DisplayLanguage) => void;
 }
 
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<LanguageMode>("ha");
+  const [language, setLanguageState] = useState<DisplayLanguage>("ha");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("labari-language") as LanguageMode | null;
-    if (saved === "ha" || saved === "en" || saved === "both") {
+    const saved = window.localStorage.getItem("labari-language") as DisplayLanguage | null;
+    if (saved === "ha" || saved === "en") {
       setLanguageState(saved);
     }
   }, []);
 
-  const setLanguage = useCallback((mode: LanguageMode) => {
+  const setLanguage = useCallback((mode: DisplayLanguage) => {
     setLanguageState(mode);
     window.localStorage.setItem("labari-language", mode);
   }, []);

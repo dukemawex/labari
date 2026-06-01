@@ -1,25 +1,27 @@
 import { NextRequest, NextResponse } from "next/server";
-import { translateArticleToEnglish } from "@/lib/translator";
-import type { NewsArticle, Translation } from "@/types/news";
+import { translateHausaSnippetToEnglish } from "@/lib/translator";
 
-const translationCache = new Map<string, Translation>();
+interface TranslateRequest {
+  headline: string;
+  summary: string;
+}
+
+export const runtime = "nodejs";
 
 export async function POST(request: NextRequest) {
   try {
-    const article = (await request.json()) as NewsArticle;
-    if (!article?.slug || !article?.headline || !article?.body) {
-      return NextResponse.json({ error: "Invalid article" }, { status: 400 });
+    const body = (await request.json()) as Partial<TranslateRequest>;
+
+    if (!body.headline || !body.summary) {
+      return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
     }
 
-    const cached = translationCache.get(article.slug);
-    if (cached) {
-      return NextResponse.json(cached);
-    }
+    const translated = await translateHausaSnippetToEnglish({
+      headline: body.headline,
+      summary: body.summary,
+    });
 
-    const translation = await translateArticleToEnglish(article);
-    translationCache.set(article.slug, translation);
-
-    return NextResponse.json(translation);
+    return NextResponse.json(translated);
   } catch {
     return NextResponse.json({ error: "Translation failed" }, { status: 500 });
   }

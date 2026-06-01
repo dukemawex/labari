@@ -10,9 +10,6 @@
   --labari-navy: #0d1b2a;
   --background: var(--labari-cream);
   --foreground: #102a1f;
-  --font-headline: "Playfair Display", "Times New Roman", serif;
-  --font-body: "Noto Sans Arabic", "Segoe UI", sans-serif;
-  --font-ui: "DM Sans", "Inter", "Segoe UI", sans-serif;
 }
 
 body {
@@ -29,6 +26,10 @@ body {
   font-family: var(--font-body), sans-serif;
 }
 
+main {
+  background-image: radial-gradient(circle at 25% 10%, rgba(212, 160, 23, 0.08), transparent 30%);
+}
+
 .marquee {
   overflow: hidden;
   width: 100%;
@@ -37,7 +38,7 @@ body {
 .marquee-track {
   display: inline-flex;
   min-width: max-content;
-  animation: scroll 30s linear infinite;
+  animation: scroll 34s linear infinite;
 }
 
 @keyframes scroll {
