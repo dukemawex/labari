@@ -1,35 +1,50 @@
-export const CATEGORIES = [
-  "Siyasa",
-  "Kasuwanci",
-  "Lafiya",
-  "Ilimi",
-  "Wasanni",
-  "Duniya",
-  "Arewa",
-] as const;
+export type DisplayLanguage = "ha" | "en";
 
-export type Category = (typeof CATEGORIES)[number];
+export type SourceSlug =
+  | "bbc-hausa"
+  | "voa-hausa"
+  | "dw-hausa"
+  | "daily-trust"
+  | "premium-times"
+  | "all";
 
-export type LanguageMode = "ha" | "en" | "both";
-
-export interface Translation {
-  headline: string;
-  summary: string;
-  body: string;
+export interface NewsSource {
+  name: string;
+  slug: Exclude<SourceSlug, "all">;
+  language: "ha" | "en";
+  feedUrl: string;
+  homepage: string;
 }
 
 export interface NewsArticle {
   id: string;
   slug: string;
-  headline: string;
-  summary: string;
-  body: string;
-  category: Category;
-  timestamp: string;
-  imagePrompt: string;
-  translation?: Translation;
+  link: string;
+  source: string;
+  sourceSlug: Exclude<SourceSlug, "all">;
+  sourceHomepage: string;
+  originalLanguage: "ha" | "en";
+  publishedAt: string;
+  categoryLabelHa: string;
+  readingTimeLabelHa: string;
+  originalHeadline: string;
+  originalSummary: string;
+  hausaHeadline: string;
+  hausaSummary: string;
+  englishHeadline?: string;
+  englishSummary?: string;
+  aiTranslated: boolean;
+  aiLocalized: boolean;
 }
 
 export interface NewsResponse {
   articles: NewsArticle[];
+  fetchedAt: string;
+}
+
+export interface TranslationPayload {
+  headline: string;
+  summary: string;
+  categoryLabelHa: string;
+  readingTimeLabelHa: string;
 }
