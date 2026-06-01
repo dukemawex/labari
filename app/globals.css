@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --labari-green: #0a4a2e;
+  --labari-gold: #d4a017;
+  --labari-cream: #f5f0e8;
+  --labari-red: #c0392b;
+  --labari-navy: #0d1b2a;
+  --background: var(--labari-cream);
+  --foreground: #102a1f;
+  --font-headline: "Playfair Display", "Times New Roman", serif;
+  --font-body: "Noto Sans Arabic", "Segoe UI", sans-serif;
+  --font-ui: "DM Sans", "Inter", "Segoe UI", sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-ui), sans-serif;
+}
+
+.font-headline {
+  font-family: var(--font-headline), serif;
+}
+
+.font-body {
+  font-family: var(--font-body), sans-serif;
+}
+
+.marquee {
+  overflow: hidden;
+  width: 100%;
+}
+
+.marquee-track {
+  display: inline-flex;
+  min-width: max-content;
+  animation: scroll 30s linear infinite;
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0d1b2a;
+    --foreground: #f7e7b6;
+  }
+}
